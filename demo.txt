@@ -1,0 +1,55 @@
+========================================
+lsite commande 
+========================================
+----------------------------------------
+terminal 1 [projet]:
+----------------------------------------
+cd ~/Documents/UTBM/TC03/LP25/Projet3/Projet4
+
+make
+./projetLP25
+
+
+----------------------------------------
+terminal 2 [ssh]:
+----------------------------------------
+
+sudo systemctl status ssh
+sudo systemctl start ssh
+sudo systemctl enable ssh
+
+ssh arthur@127.0.0.1
+
+./projetLP25   --connexion-type ssh   --remote-server 127.0.0.1   --port 22   --username arthur   --password arthur   --dry-run
+
+
+----------------------------------------
+terminal 3 [telnet]: 
+----------------------------------------
+
+nc -lv 2323
+
+./projetLP25 \
+  --connexion-type telnet \
+  --remote-server 127.0.0.1 \
+  --port 2323 \
+  --username test \
+  --dry-run
+
+----------------------------------------
+terminal 4 [verif réseau] :
+----------------------------------------
+
+kill -9 PID
+
+[ssh]
+
+ss -tlnp | grep :22
+
+LISTEN 0      4096         0.0.0.0:22        0.0.0.0:*          
+LISTEN 0      4096            [::]:22           [::]:* 
+
+sudo lsof -i :22
+
+[telnet]
+sudo lsof -i :2323
